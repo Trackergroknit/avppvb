@@ -1,0 +1,655 @@
+<!-- 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - KiwoomRestApi.Net</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --surface: #f8f9fa;
+            --border: #e2e6ea;
+            --text: #1a1a2e;
+            --text-secondary: #5a6070;
+            --accent: #4361ee;
+            --accent-light: #eef1ff;
+            --green: #2d9e6a;
+            --orange: #e07c24;
+            --code-bg: #f1f3f5;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+        }
+
+        /* Top Navigation */
+        .topnav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 52px;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 32px;
+            z-index: 100;
+        }
+        .topnav-brand {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            margin-right: 32px;
+        }
+        .topnav a {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 4px;
+            transition: all 0.15s;
+        }
+        .topnav a:hover { color: var(--accent); background: var(--accent-light); }
+        .topnav a.active { color: var(--accent); font-weight: 600; }
+
+        /* Main */
+        .main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 88px 32px 80px;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 40px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .page-header p {
+            color: var(--text-secondary);
+            margin-top: 8px;
+            font-size: 15px;
+        }
+
+        /* Category */
+        .category {
+            margin-bottom: 40px;
+        }
+        .category-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* FAQ Item */
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+        .faq-item:hover {
+            border-color: #c7cdd4;
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            cursor: pointer;
+            user-select: none;
+            background: var(--bg);
+            transition: background 0.15s;
+        }
+        .faq-question:hover {
+            background: var(--surface);
+        }
+        .faq-question h3 {
+            font-size: 14px;
+            font-weight: 600;
+            flex: 1;
+            margin: 0;
+        }
+        .faq-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            display: none;
+            padding: 0 20px 16px 52px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+        .faq-answer p {
+            margin-bottom: 12px;
+        }
+        .faq-answer p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Code inline */
+        code {
+            font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+            font-size: 13px;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        /* Code block */
+        .code-block {
+            background: var(--surface);
+            color: var(--text);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 12px 0;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        /* Info boxes */
+        .info-box {
+            background: var(--accent-light);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 6px 6px 0;
+            padding: 12px 14px;
+            margin: 12px 0;
+            font-size: 13px;
+            color: var(--text);
+        }
+        .info-box.warn {
+            background: #fff4e6;
+            border-left-color: var(--orange);
+        }
+        .info-box.tip {
+            background: #eef8f0;
+            border-left-color: var(--green);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main { padding: 72px 16px 60px; }
+            .faq-answer { padding-left: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Navigation -->
+<nav class="topnav">
+    <a class="topnav-brand" href="index.html">KiwoomRestApi.Net</a>
+    <a href="index.html">Home</a>
+    <a href="api-reference.html">API Reference</a>
+    <a href="tutorial.html">Tutorial</a>
+    <a href="FAQ.html" class="active">FAQ</a>
+    <a href="https://ox64.app" target="_blank" rel="noopener" style="margin-left:auto; color: var(--accent); font-weight:600;">🎮 모의투자 ox64.app</a>
+</nav>
+
+<!-- Main Content -->
+<main class="main">
+
+    <div class="page-header">
+        <h1>FAQ</h1>
+        <p>KiwoomRestApi.Net 사용 중 자주 묻는 질문과 답변입니다.</p>
+    </div>
+
+    <!-- ============ Getting Started ============ -->
+    <div class="category">
+        <div class="category-title">Getting Started</div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>키움 OpenAPI 앱 키와 시크릿 키는 어떻게 발급받나요?</h3>
+            </div>
+            <div class="faq-answer">
+                <p>키움증권 영웅문 홈페이지의 Open API 섹션에서 앱 키를 발급받을 수 있습니다.</p>
+                <p>발급 절차:</p>
+                <p>1. 키움증권 홈페이지에 로그인<br>
+                   2. Open API &gt; API 신청 메뉴로 이동<br>
+                   3. 앱 이름과 용도를 입력하여 신청<br>
+                   4. 승인 후 앱 키(App Key)와 시크릿 키(Secret Key)를 확인</p>
+                <div class="info-box">
+                    발급받은 키는 외부에 노출되지 않도록 안전하게 관리하세요. 환경 변수나 KeyVault 등을 활용하는 것이 좋습니다.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>지원하는 .NET 버전은 무엇인가요?</h3>
+            </div>
+            <div class="faq-answer">
+                <p>.NET 6.0 이상을 지원합니다.</p>
+                <p>.NET Standard 2.0, 2.1, .NET 6, 8, 9, 10, 11을 대상으로 빌드되며, .NET 7 등 그 사이 버전에서도 사용할 수 있습니다.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>NuGet 패키지는 어떻게 설치하나요?</h3>
+            </div>
+            <div class="faq-answer">
+                <p>다음 방법 중 하나로 설치할 수 있습니다:</p>
+                <p><strong>.NET CLI:</strong></p>
+                <div class="code-block"><code>dotnet add package KiwoomRestApi.Net</code></div>
+                <p><strong>NuGet 패키지 관리자 콘솔:</strong></p>
+                <div class="code-block"><code>PM&gt; Install-Package KiwoomRestApi.Net</code></div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>모의투자와 실거래의 차이는 무엇인가요?</h3>
+            </div>
+            <div class="faq-answer">
+                <p>클라이언트 생성 시 <code>isMock</code> 파라미터로 구분합니다:</p>
+                <div class="code-block"><code><span style="color:#6a9955">/* 모의투자 (테스트용) */</span>
+<span style="color:#3651d4">var</span> client = KiwoomRestApiClient.Create(appKey, secretKey, isMock: <span style="color:#3651d4">true</span>);
+
+<span style="color:#6a9955">/* 실거래 */</span>
+<span style="color:#3651d4">var</span> client = KiwoomRestApiClient.Create(appKey, secretKey, isMock: <span style="color:#3651d4">false</span>);</code></div>
+                <p>모의투자 모드에서는 일부 API(출금, 특정 계좌 조회 등)가 제한될 수 있습니다.</p>
+                <div class="info-box warn">
+                    모의투자와 실거래는 각각 별도의 앱 키가 필요합니다.
+                </div>
+                <div class="info-box">
+                    💡 API 연동 없이 매매 전략만 가볍게 검증해보고 싶다면 모의투자 게임 플랫폼 <a href="https://ox64.app" target="_blank" rel="noopener">ox64.app</a>도 참고해보세요.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ Authentication ============ -->
+    <div class="category">
+        <div class="category-title">Authentication</div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>접근 토큰은 자동으로 관리되나요?</h3>
+            </div>
+            <div class="faq-answer">
+                <p>네. <code>KiwoomRestApiClient.Create</code> 또는 <code>CreateAsync</code>를 호출하면 자동으로 OAuth 2.0 접근 토큰이 발급됩니다. 클라이언트 내부에서 토큰을 관리하므로 별도로 처리할 필요가 없습니다.</p>
+                <div class="code-block"><code><span style="color:#6a9955">/* Create 시 자동으로 토큰 발급 */</span>
+<span style="color:#3651d4">var</span> client = KiwoomRestApiClient.Create(appKey, secretKey, isMock: <span style="color:#3651d4">true</span>);
+
+<span style="color:#6a9955">/* 토큰 수동 접근 */</span>
+<span style="color:#3651d4">var</span> token = client.Token;</code></div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>토큰 만료 시 어떻게 되나요?</h3>
+            </div>
+            <div class="faq-answer">
+                <p>키움 REST API의 접근 토큰은 발급 후 일정 시간이 지나면 만료됩니다. 만료된 경우 새로운 클라이언트를 생성하거나 <code>GetAccessTokenAsync</code>를 호출하여 토큰을 재발급받아야 합니다.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ API Usage ============ -->
+    <div class="category">
+        <div class="category-title">API Usage</div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>페이지네이션은 어떻게 처리하나요?</h3>
+            </div>
+            <div class="faq-answer">
+                <p>대량의 데이터를 조회할 때는 응답의 <code>ContYn</code>과 <code>NextKey</code>를 사용하여 페이지네이션을 처리합니다:</p>
+                <div class="code-block"><code>
+<span style="color:#3651d4">var</span> result = <span style="color:#3651d4">await</span> client.Chart.GetTickChartsAsync(<span style="color:#ea580c">"005930"</span>, 1, <span style="color:#3651d4">false</span>);
+
+<span style="color:#3651d4">if</span> (result.ContYn)
+{
+    client.ContYn = <span style="color:#3651d4">true</span>;
+    client.NextKey = result.NextKey;
+    <span style="color:#3651d4">var</span> nextPage = <span style="color:#3651d4">await</span> client.Chart.GetTickChartsAsync(<span style="color:#ea580c">""</span>, 1, <span style="color:#3651d4">false</span>);
+}</code></div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>API 호출 속도 제한이 있나요?</h3>
+            </div>
+            <div class="faq-answer">
+                <p>키움 REST API에는 계좌(토큰)별 초당 호출 횟수 제한이 있습니다. 제한을 초과하면 에러가 반환됩니다. 2026년 12월 API 가이드 기준:</p>
+                <p>&bull; 기본: TR별 초당 5회 (주문 TR 포함)<br>
+                   &bull; 초당 1회 (31개, 2026.11.12~): 계좌 TR kt00001~kt00018, 예약 조회 kt03317·kt03318, 소수점 조회 ka14640·kt14404~kt14407·kt14430·kt14641, 금현물 계좌 TR, ka00190·ka00196·ka04196<br>
+                   &bull; 초당 3회 (51개, 2026.12.09~ 일시 감축): 차트 TR(ka10079~ka10083, ka11079~ka11094, ka2000x, ka5008x 등), 일별주가 ka10086, 투자자·기관 TR, 호가·체결 TR 등</p>
+                <p>TR별 한도는 키움 API 가이드의 'TR 호출 한도'에서 확인할 수 있습니다.</p>
+                <p><code>PagingDelay</code> 속성을 사용하여 페이지네이션 시 자동으로 지연을 줄 수 있습니다:</p>
+                <div class="code-block"><code>client.PagingDelay = 1000; <span style="color:#6a9955">// 페이지 간 1초 지연</span></code></div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>어떤 Enum 타입을 사용해야 하나요?</h3>
+            </div>
+            <div class="faq-answer">
+                <p>모든 API 파라미터는 타입 안전한 Enum으로 제공됩니다. 각 API 메서드의 파라미터에 맞는 Enum을 사용하면 됩니다:</p>
+                <div class="code-block"><code><span style="color:#6a9955">/* 각 네임스페이스별 Enum */</span>
+<span style="color:#3651d4">using</span> KiwoomRestApi.Net.Enums.DomesticStock.Account;
+<span style="color:#3651d4">using</span> KiwoomRestApi.Net.Enums.DomesticStock.StockInfo;
+<span style="color:#3651d4">using</span> KiwoomRestApi.Net.Enums.DomesticStock.Order;
+<span style="color:#3651d4">using</span> KiwoomRestApi.Net.Enums.DomesticStock.Chart;
+<span style="color:#6a9955">// ... 기타</span></code></div>
+                <p>전체 Enum 목록은 <a href="api-reference.html" style="color:var(--accent); text-decoration:none; border-bottom:1px dashed var(--accent);">API Reference</a>의 Enums 섹션에서 확인할 수 있습니다.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>모의투자에서 사용할 수 없는 API가 있나요?</h3>
+            </div>
+            <div class="faq-answer">
+                <p>네, 일부 API는 모의투자 모드에서 지원되지 않습니다:</p>
+                <p><strong>모의투자 미지원 API 예시:</strong></p>
+                <p>&bull; 출금 가능 금액 조회 (<code>GetAvailableWithdrawalAmountsAsync</code>)<br>
+                   &bull; 위탁계좌 체결내역 조회 (<code>GetConsignedTransactionsAsync</code>)<br>
+                   &bull; 신용융자주문 조회 (<code>GetCreditDepositOrdersAsync</code>)<br>
+                   &bull; 대출/신용 관련 API<br>
+                   &bull; 금현물 주문 (Gold Spot 주문/수정/취소)</p>
+                <div class="info-box">
+                    API Reference에서 <code>no mock</code> 태그가 있는 API는 모의투자에서 사용할 수 없습니다.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ WebSocket ============ -->
+    <div class="category">
+        <div class="category-title">WebSocket / Real-time</div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>WebSocket 실시간 데이터는 어떻게 시작하나요?</h3>
+            </div>
+            <div class="faq-answer">
+                <p>REST API 클라이언트에서 토큰을 가져와 WebSocket 클라이언트를 생성한 후, 구독할 서비스와 종목 코드를 지정합니다:</p>
+                <div class="code-block"><code><span style="color:#3651d4">var</span> socketClient = KiwoomSocketClient.Create(client.Token, isMock: <span style="color:#3651d4">true</span>);
+
+<span style="color:#6a9955">/* 이벤트 핸들러 등록 */</span>
+socketClient.OnRealtimeStockTradeReceived += (data) => {
+    <span style="color:#6a9955">// 체결 데이터 처리</span>
+};
+
+<span style="color:#6a9955">/* 구독 시작 */</span>
+<span style="color:#3651d4">await</span> socketClient.WebSocket.SubscribeAsync(
+    serviceNames: [KiwoomWebSocketServiceName.StockTrade],
+    parameters: [<span style="color:#ea580c">"005930"</span>],
+    groupId: <span style="color:#ea580c">"1"</span>
+);</code></div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>어떤 실시간 서비스를 사용할 수 있나요?</h3>
+            </div>
+            <div class="faq-answer">
+                <p>다음 실시간 서비스를 지원합니다:</p>
+                <p>&bull; <strong>StockTrade</strong> &mdash; 주식 체결 데이터<br>
+                   &bull; <strong>OrderBook</strong> &mdash; 주식 호가<br>
+                   &bull; <strong>Balance</strong> &mdash; 잔고<br>
+                   &bull; <strong>OrderTrade</strong> &mdash; 주문 체결<br>
+                   &bull; <strong>ViEvent</strong> &mdash; VI 발동<br>
+                   &bull; <strong>EtfNav</strong> &mdash; ETF NAV<br>
+                   &bull; <strong>ElwTheoreticalPrice</strong> &mdash; ELW 이론가<br>
+                   &bull; <strong>ElwIndicator</strong> &mdash; ELW 지표<br>
+                   &bull; <strong>StockInfo</strong> &mdash; 주식 기본 정보<br>
+                   &bull; <strong>BestQuote</strong> &mdash; 우선호가<br>
+                   &bull; <strong>StockTrend</strong> &mdash; 주식 추이<br>
+                   &bull; <strong>ExpectedTrade</strong> &mdash; 예상 체결<br>
+                   &bull; <strong>IndustryIndex</strong> &mdash; 업종 지수<br>
+                   &bull; <strong>IndustryChange</strong> &mdash; 업종 등락<br>
+                   &bull; <strong>ProgramTransaction</strong> &mdash; 프로그램 매매<br>
+                   &bull; <strong>DailyBroker</strong> &mdash; 일중 증권사<br>
+                   &bull; <strong>MarketOpenTime</strong> &mdash; 장시작 시간<br>
+                   &bull; <strong>AfterMarketQuote</strong> &mdash; 주식시간외호가<br>
+                   &bull; <strong>InternationalGoldPrice</strong> &mdash; 국제금환산가격</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>WebSocket 연결이 끊어지면 어떻게 되나요?</h3>
+            </div>
+            <div class="faq-answer">
+                <p>WebSocket 연결이 끊어지면 이벤트 수신이 중단됩니다. 자동 재연결 로직을 직접 구현해야 합니다:</p>
+                <div class="code-block"><code><span style="color:#3651d4">try</span>
+{
+    <span style="color:#3651d4">await</span> socketClient.WebSocket.SubscribeAsync(...);
+}
+<span style="color:#3651d4">catch</span> (WebSocketException)
+{
+    <span style="color:#6a9955">// 재연결 로직</span>
+    <span style="color:#3651d4">await</span> Task.Delay(TimeSpan.FromSeconds(5));
+    socketClient = KiwoomSocketClient.Create(client.Token, isMock);
+    <span style="color:#3651d4">await</span> socketClient.WebSocket.SubscribeAsync(...);
+}</code></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ Trading ============ -->
+    <div class="category">
+        <div class="category-title">Trading</div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>시장가와 지정가 주문의 차이는 무엇인가요?</h3>
+            </div>
+            <div class="faq-answer">
+                <p><code>TransactionType</code> 파라미터로 구분합니다:</p>
+                <div class="code-block"><code><span style="color:#6a9955">/* 시장가 주문 - 즉시 체결 */</span>
+<span style="color:#3651d4">await</span> client.Order.PlaceOrderAsync(
+    orderType: KiwoomOrderType.Buy,
+    domesticStockExchangeType: KiwoomOrderDomesticStockExchangeType.Krx,
+    stockCode: <span style="color:#ea580c">"005930"</span>,
+    orderQuantity: 10,
+    transactionType: KiwoomOrderTransactionType.Market
+);
+
+<span style="color:#6a9955">/* 지정가 주문 - 특정 가격에 체결 */</span>
+<span style="color:#3651d4">await</span> client.Order.PlaceOrderAsync(
+    orderType: KiwoomOrderType.Buy,
+    domesticStockExchangeType: KiwoomOrderDomesticStockExchangeType.Krx,
+    stockCode: <span style="color:#ea580c">"005930"</span>,
+    orderQuantity: 10,
+    transactionType: KiwoomOrderTransactionType.Normal,
+    orderPrice: 75000
+);</code></div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>주문을 취소하거나 수정할 수 있나요?</h3>
+            </div>
+            <div class="faq-answer">
+                <p>네, 미체결 주문에 대해 취소 및 수정이 가능합니다:</p>
+                <div class="code-block"><code><span style="color:#6a9955">/* 주문 취소 */</span>
+<span style="color:#3651d4">await</span> client.Order.CancelOrderAsync(
+    domesticStockExchangeType: KiwoomOrderDomesticStockExchangeType.Krx,
+    originalOrderId: <span style="color:#ea580c">"주문번호"</span>,
+    stockCode: <span style="color:#ea580c">"005930"</span>,
+    cancelQuantity: 5
+);
+
+<span style="color:#6a9955">/* 주문 수정 (수량, 가격 변경) */</span>
+<span style="color:#3651d4">await</span> client.Order.ModifyOrderAsync(
+    domesticStockExchangeType: KiwoomOrderDomesticStockExchangeType.Krx,
+    originalOrderId: <span style="color:#ea580c">"주문번호"</span>,
+    stockCode: <span style="color:#ea580c">"005930"</span>,
+    modifyQuantity: 15,
+    modifyPrice: 76000
+);</code></div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>금현물 거래도 지원하나요?</h3>
+            </div>
+            <div class="faq-answer">
+                <p>네, 금현물 거래를 완벽하게 지원합니다:</p>
+                <div class="code-block"><code><span style="color:#6a9955">/* 금현물 매수 */</span>
+<span style="color:#3651d4">await</span> client.Order.GoldSpotPlaceOrderAsync(
+    orderType: KiwoomOrderType.Buy,
+    stockCode: KiwoomGoldSpotStockCode.MiniGold_100g,
+    orderQuantity: 1,
+    transactionType: KiwoomOrderGoldSpotTransactionType.Normal
+);
+
+<span style="color:#6a9955">/* 금현물 잔고 조회 */</span>
+<span style="color:#3651d4">await</span> client.Account.GetGoldEvaluationBalancesAsync();</code></div>
+                <div class="info-box warn">
+                    금현물 거래는 모의투자 모드에서 지원되지 않습니다.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ Troubleshooting ============ -->
+    <div class="category">
+        <div class="category-title">Troubleshooting</div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>"접근토큰 발급에 실패했습니다" 오류가 발생합니다.</h3>
+            </div>
+            <div class="faq-answer">
+                <p>다음 사항을 확인하세요:</p>
+                <p>&bull; 앱 키와 시크릿 키가 올바른지 확인<br>
+                   &bull; 모의투자/실거래에 맞는 키를 사용 중인지 확인<br>
+                   &bull; 키움증권에서 API 승인이 완료되었는지 확인<br>
+                   &bull; 앱 키에 공백이 포함되지 않았는지 확인</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>API 호출 시 "조회가능한 건수를 초과하였습니다" 에러가 발생합니다.</h3>
+            </div>
+            <div class="faq-answer">
+                <p>키움 REST API의 호출 횟수 제한을 초과한 경우입니다. 다음 방법으로 해결할 수 있습니다:</p>
+                <p>&bull; API 호출 사이에 적절한 지연을 추가하세요<br>
+                   &bull; <code>PagingDelay</code> 속성을 사용하여 페이지네이션 간 지연을 설정하세요<br>
+                   &bull; 불필요한 API 호출을 줄이세요</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>응답 데이터가 null로 반환됩니다.</h3>
+            </div>
+            <div class="faq-answer">
+                <p>다음을 확인하세요:</p>
+                <p>&bull; <code>IsSuccess</code>가 <code>true</code>인지 확인<br>
+                   &bull; 조회 조건(날짜, 종목 코드 등)이 올바른지 확인<br>
+                   &bull; 해당 날짜에 거래 데이터가 존재하는지 확인 (휴일, 장외 시간 등)<br>
+                   &bull; 모의투자 모드에서 지원되는 API인지 확인</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <div class="faq-icon">+</div>
+                <h3>WebSocket 이벤트가 수신되지 않습니다.</h3>
+            </div>
+            <div class="faq-answer">
+                <p>다음을 확인하세요:</p>
+                <p>&bull; <code>SubscribeAsync</code>가 정상적으로 호출되었는지 확인<br>
+                   &bull; 이벤트 핸들러가 <code>SubscribeAsync</code> 호출 <strong>이전에</strong> 등록되었는지 확인<br>
+                   &bull; 종목 코드가 올바른지 확인<br>
+                   &bull; 장 시간 중인지 확인 (일부 서비스는 장 시간에만 동작)<br>
+                   &bull; REST API 클라이언트와 동일한 모의투자/실거래 모드인지 확인</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2025-2026 KiwoomRestApi.Net Project. MIT Licensed.
+    </div>
+
+</main>
+
+<script>
+    function toggleFaq(el) {
+        const item = el.closest('.faq-item');
+        const wasOpen = item.classList.contains('open');
+
+        // Close all other items
+        document.querySelectorAll('.faq-item.open').forEach(openItem => {
+            openItem.classList.remove('open');
+        });
+
+        // Toggle current
+        if (!wasOpen) {
+            item.classList.add('open');
+        }
+    }
+</script>
+
+</body>
+</html>

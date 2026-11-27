@@ -1,0 +1,49 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36203.30
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KiwoomRestApi.Net", "KiwoomRestApi.Net\KiwoomRestApi.Net.csproj", "{1BF9B4C0-327B-4257-BC7D-AFF82299AADC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KiwoomRestApi.Net.Examples", "KiwoomRestApi.Net.Examples\KiwoomRestApi.Net.Examples.csproj", "{B614E32C-2E07-43A1-B7BE-6E82B801C007}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KiwoomRestApi.Net.Tests", "KiwoomRestApi.Net.Tests\KiwoomRestApi.Net.Tests.csproj", "{F82F2A4D-4928-4F69-B52E-A9475380D2F1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KiwoomRestApi.Net.Examples.Asp.NetCoreMvc", "KiwoomRestApi.Net.Examples.Asp.NetCoreMvc\KiwoomRestApi.Net.Examples.Asp.NetCoreMvc.csproj", "{C8F0954D-2656-4D24-BB7A-9800FE02045D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KiwoomRestApi.Net.Examples.Wpf", "KiwoomRestApi.Net.Examples.Wpf\KiwoomRestApi.Net.Examples.Wpf.csproj", "{05FC7778-C5A7-4153-8C24-B85D509F71C4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1BF9B4C0-327B-4257-BC7D-AFF82299AADC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1BF9B4C0-327B-4257-BC7D-AFF82299AADC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1BF9B4C0-327B-4257-BC7D-AFF82299AADC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1BF9B4C0-327B-4257-BC7D-AFF82299AADC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B614E32C-2E07-43A1-B7BE-6E82B801C007}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B614E32C-2E07-43A1-B7BE-6E82B801C007}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B614E32C-2E07-43A1-B7BE-6E82B801C007}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B614E32C-2E07-43A1-B7BE-6E82B801C007}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F82F2A4D-4928-4F69-B52E-A9475380D2F1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F82F2A4D-4928-4F69-B52E-A9475380D2F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F82F2A4D-4928-4F69-B52E-A9475380D2F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F82F2A4D-4928-4F69-B52E-A9475380D2F1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C8F0954D-2656-4D24-BB7A-9800FE02045D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C8F0954D-2656-4D24-BB7A-9800FE02045D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C8F0954D-2656-4D24-BB7A-9800FE02045D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C8F0954D-2656-4D24-BB7A-9800FE02045D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{05FC7778-C5A7-4153-8C24-B85D509F71C4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{05FC7778-C5A7-4153-8C24-B85D509F71C4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{05FC7778-C5A7-4153-8C24-B85D509F71C4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{05FC7778-C5A7-4153-8C24-B85D509F71C4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2D372923-11F0-4214-89E3-03F05942D78D}
+	EndGlobalSection
+EndGlobal
